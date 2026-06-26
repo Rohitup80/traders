@@ -1,0 +1,82 @@
+/* ═══════════════════════════════════════════════════════════════
+   LOCATION PAGE — Public Facing Styles
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes locFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  position: relative;
+  padding: 4rem 2rem 3rem;
+  background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 40%, #e0f2fe 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.heroWithImage { background-size: cover; background-position: center; }
+.heroOverlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.3)); }
+
+.heroContent {
+  position: relative; z-index: 1; max-width: 800px; margin: 0 auto;
+  animation: locFadeIn 0.5s ease-out;
+}
+
+.headline {
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+  letter-spacing: -0.02em; margin-bottom: 0.75rem; line-height: 1.2;
+}
+.headlineLight { color: white; }
+.headlineDark { color: var(--color-gray-900); }
+
+.breadcrumb { display: flex; justify-content: center; gap: 0.5rem; font-size: 0.9rem; margin-bottom: 1.5rem; }
+.breadcrumbLink { color: var(--color-primary); text-decoration: none; font-weight: 500; }
+.breadcrumbLink:hover { text-decoration: underline; }
+.breadcrumbSep { color: var(--color-gray-400); }
+
+.trustBar { background: white; padding: 1.25rem 2rem; border-bottom: 1px solid var(--color-gray-100); }
+.trustBarInner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--color-gray-600); font-weight: 500; }
+
+.eeat { padding: 2.5rem 2rem; background: linear-gradient(135deg, #f0fdf4, #ecfdf5); border-bottom: 1px solid #bbf7d0; }
+.eeatInner { max-width: 900px; margin: 0 auto; }
+
+.contentSection { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+.contentSection h2 { font-size: 1.75rem; font-weight: 800; color: var(--color-gray-900); margin-bottom: 1rem; }
+.contentSection h3 { font-size: 1.25rem; font-weight: 700; color: var(--color-gray-800); margin-top: 2rem; margin-bottom: 0.75rem; }
+.contentSection p { color: var(--color-gray-600); line-height: 1.8; margin-bottom: 1rem; }
+.contentSection ul, .contentSection ol { color: var(--color-gray-600); line-height: 1.8; padding-left: 1.5rem; margin-bottom: 1rem; }
+
+.reviewsSection { padding: 3rem 2rem; background: var(--color-gray-50); border-top: 1px solid var(--color-gray-100); }
+.reviewsInner { max-width: 900px; margin: 0 auto; }
+.reviewsTitle { font-size: 1.5rem; font-weight: 800; color: var(--color-gray-900); margin-bottom: 1.5rem; text-align: center; }
+
+.faqSection { padding: 3rem 2rem; max-width: 800px; margin: 0 auto; }
+.faqTitle { font-size: 1.5rem; font-weight: 800; color: var(--color-gray-900); margin-bottom: 1.5rem; text-align: center; }
+.faqItem { border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); margin-bottom: 0.75rem; overflow: hidden; background: white; }
+.faqQuestion { padding: 1rem 1.25rem; font-weight: 700; color: var(--color-gray-900); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.faqAnswer { padding: 0 1.25rem 1rem; color: var(--color-gray-600); line-height: 1.7; }
+
+.servicesGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; padding: 0 2rem; max-width: 1200px; margin: 0 auto; }
+.serviceCard { background: white; padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-gray-100); box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; transition: all 0.2s; }
+.serviceCard:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.serviceCardName { font-size: 1.1rem; font-weight: 700; color: var(--color-gray-900); margin-bottom: 0.25rem; }
+.serviceCardCategory { font-size: 0.8rem; color: var(--color-gray-500); margin-bottom: 0.75rem; }
+.serviceCardVendors { font-size: 0.85rem; color: var(--color-primary); font-weight: 600; }
+
+.childrenGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; padding: 0 2rem; max-width: 1200px; margin: 0 auto; }
+.childCard { background: white; padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--color-gray-100); text-decoration: none; color: inherit; transition: all 0.2s; text-align: center; }
+.childCard:hover { box-shadow: var(--shadow-md); border-color: var(--color-primary-200); }
+.childCardName { font-weight: 700; color: var(--color-gray-900); font-size: 1.05rem; }
+.childCardType { font-size: 0.75rem; color: var(--color-gray-500); margin-top: 0.25rem; }
+
+.cta { padding: 3rem 2rem; background: var(--color-gray-900); text-align: center; }
+.ctaTitle { font-size: 1.75rem; font-weight: 800; color: white; margin-bottom: 0.75rem; }
+.ctaText { color: var(--color-gray-400); margin-bottom: 1.5rem; }
+.ctaBtn { display: inline-block; padding: 0.875rem 2rem; background: white; color: var(--color-gray-900); border-radius: 9999px; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+.ctaBtn:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(255,255,255,0.2); }
+
+@media (max-width: 768px) {
+  .trustBarInner { gap: 1rem; font-size: 0.8rem; }
+  .childrenGrid { grid-template-columns: repeat(2, 1fr); }
+}

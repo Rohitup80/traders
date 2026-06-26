@@ -1,0 +1,289 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  VENDOR
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  phone     String?
+  address   String?
+  role      Role     @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  vendorProfile  VendorProfile?
+  bookings       Booking[]        @relation("CustomerBookings")
+  reviewsGiven   Review[]         @relation("CustomerReviews")
+  supportTickets SupportTicket[]
+}
+
+model VendorProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessName String?
+  description  String?  @db.Text
+  city         String?
+  state        String?
+  experience   Int?
+  profileImage String?
+  address      String?
+  rating       Float    @default(0.0)
+  isApproved   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  services        VendorService[]
+  bookings        Booking[]       @relation("VendorBookings")
+  reviews         Review[]        @relation("VendorReviews")
+  vendorLocations VendorLocation[]
+}
+
+model Category {
+  id              String    @id @default(cuid())
+  name            String
+  slug            String    @unique
+  heroImage       String?
+  description     String?   @db.Text
+  metaTitle       String?
+  metaDescription String?
+  services        Service[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Service {
+  id              String   @id @default(cuid())
+  categoryId      String
+  category        Category @relation(fields: [categoryId], references: [id])
+  name            String
+  slug            String   @unique
+  description     String?
+  heroImage       String?
+  content         String?  @db.Text
+  reviewsContent  String?  @db.Text
+  faqJson         String?  @db.Text
+  metaTitle       String?
+  metaDescription String?  @db.Text
+  keywords        String?
+  canonicalUrl    String?
+  schemaJson      String?  @db.Text
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  vendors     VendorService[]
+  bookings    Booking[]
+  pages       Page[]
+}
+
+model VendorService {
+  id        String   @id @default(cuid())
+  vendorId  String
+  vendor    VendorProfile @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  serviceId String
+  service   Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  price     Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([vendorId, serviceId])
+}
+
+model Booking {
+  id            String         @id @default(cuid())
+  customerId    String
+  customer      User           @relation("CustomerBookings", fields: [customerId], references: [id])
+  vendorId      String?
+  vendor        VendorProfile? @relation("VendorBookings", fields: [vendorId], references: [id])
+  serviceId     String
+  service       Service        @relation(fields: [serviceId], references: [id])
+  status        BookingStatus  @default(PENDING)
+  scheduledDate DateTime
+  address       String
+  totalAmount   Float
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  payment       Payment?
+  review        Review?
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  bookingId     String        @unique
+  booking       Booking       @relation(fields: [bookingId], references: [id])
+  amount        Float
+  status        PaymentStatus @default(PENDING)
+  razorpayId    String?
+  paymentMethod String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Review {
+  id          String        @id @default(cuid())
+  bookingId   String        @unique
+  booking     Booking       @relation(fields: [bookingId], references: [id])
+  customerId  String
+  customer    User          @relation("CustomerReviews", fields: [customerId], references: [id])
+  vendorId    String
+  vendor      VendorProfile @relation("VendorReviews", fields: [vendorId], references: [id])
+  rating      Int
+  comment     String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+// CMS Models
+model Page {
+  id              String    @id @default(cuid())
+  title           String
+  slug            String    @unique
+  content         String    @db.Text
+  featuredImage   String?
+  sidebarCta      String?   @db.Text
+  faqJson         String?   @db.Text
+  serviceId       String?
+  service         Service?  @relation(fields: [serviceId], references: [id])
+  locationId      String?
+  location        Location? @relation(fields: [locationId], references: [id])
+  metaTitle       String?
+  metaDescription String?
+  keywords        String?
+  canonicalUrl    String?
+  schemaJson      String?   @db.Text
+  isPublished     Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Blog {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  content         String   @db.Text
+  author          String?
+  featuredImage   String?
+  metaTitle       String?
+  metaDescription String?
+  isPublished     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Ad {
+  id          String    @id @default(cuid())
+  name        String
+  htmlCode    String    @db.Text
+  placement   String    // homepage, blog, service
+  isEnabled   Boolean   @default(true)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String @db.Text
+}
+
+// Location Models
+model Location {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  type        String                    // STATE, DISTRICT, AREA
+  parentId    String?
+  parent      Location?  @relation("LocationHierarchy", fields: [parentId], references: [id])
+  children    Location[] @relation("LocationHierarchy")
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  locationPage    LocationPage?
+  vendorLocations VendorLocation[]
+  pages           Page[]
+}
+
+model LocationPage {
+  id              String   @id @default(cuid())
+  locationId      String   @unique
+  location        Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  headline        String
+  heroImage       String?
+  eeatContent     String?  @db.Text
+  content         String?  @db.Text
+  reviewsContent  String?  @db.Text
+  faqJson         String?  @db.Text
+  metaTitle       String?
+  metaDescription String?  @db.Text
+  keywords        String?
+  canonicalUrl    String?
+  schemaJson      String?  @db.Text
+  isPublished     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model VendorLocation {
+  id         String        @id @default(cuid())
+  vendorId   String
+  vendor     VendorProfile @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  locationId String
+  location   Location      @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  createdAt  DateTime      @default(now())
+
+  @@unique([vendorId, locationId])
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model SupportTicket {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookingId   String?
+  subject     String
+  description String       @db.Text
+  status      TicketStatus @default(OPEN)
+  priority    String       @default("medium")  // low, medium, high
+  adminReply  String?      @db.Text
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}

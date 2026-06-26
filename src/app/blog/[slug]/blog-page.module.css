@@ -1,0 +1,89 @@
+.main {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  background-color: #ffffff;
+}
+
+.article {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.imageContainer {
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 3rem;
+  font-weight: 500;
+}
+
+.content {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #374151;
+}
+
+.content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.content h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.content p {
+  margin-bottom: 1.5rem;
+}
+
+.content ul, .content ol {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.content li {
+  margin-bottom: 0.5rem;
+}
+
+.content blockquote {
+  border-left: 4px solid #16a34a;
+  padding-left: 1.5rem;
+  font-style: italic;
+  color: #4b5563;
+  margin: 2rem 0;
+  background-color: #f0fdf4;
+  padding: 1.5rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
